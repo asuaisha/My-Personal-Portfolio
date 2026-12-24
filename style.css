@@ -7,36 +7,89 @@
     font-family: 'SFPro';
     src: url(SFPRODISPLAYBOLD.OTF);
 }
+@font-face {
+    font-family: 'ArticulatNormal';
+    src: url(ArticulatCF-Normal.otf);
+}
+@font-face {
+    font-family: 'ArticulatDemiBold';
+    src: url(ArticulatCF-DemiBold.otf);
+}
+
+@keyframes gradientAnimation {
+    0%{
+        background-position: 200% 50%;
+    }
+    100%{
+        background-position: 0% 50%;
+    }
+}
 
 :root{
     --black: #080808;
     --white: #ffffff;
+    --hotpink: #e30592;
+    --pink1: #e305d1;
+    --pink2: #e305df;
+    --muted: #888888;
+    --blue1: #0700d4;
+    --blue2: #3a02e0;
+    --blue3: #2b02bf;
+    --purple1: #5402bf;
+    --purple2: #9900e6;
+    --purple3: #5a02bf;
+    --purple4: #c000e6;
+    --sf: 'SFPro';
+    --agrandir: 'Agrandir', sans-serif;
+    --cfNormal: 'ArticulatNormal';
+    --cfDemiBold: 'ArticulatDemiBold';
+
 
 }
 body {
     margin: 0;
     overflow-x: hidden;
     background-color: var(--black);
+    color: var(--white);
 }
 
-nav {
+/*Navigation bar*/
+nav { /* Whole Nav bar */
     display: flex;
-    font-family: 'SFPro', sans-serif;
+    font-family: var(--sf);
     justify-content: space-between;
     padding: 1em;
     align-items: center;
 }
-a {
+nav a { /*all of the naigation hyperlinks (includes 'logo')*/
     text-decoration: none;
     color: var(--white);
 }
-ul {
+nav ul { /*just the list (formatting for right side of nav bar*/
     display: flex;
     list-style: none;
+    font-family: var(--sf);
     
     margin: 0;
     gap: 1em;
     padding: 0;
+}
+
+.nav-btn{
+    transition-duration: 0.4s;
+}
+.nav-btn:hover{
+    text-shadow: 0px 0px 5px var(--muted), 0 0 10px var(--white);
+   
+}
+
+.nav-name{
+    transition-duration: 0.4s;
+
+}
+
+.nav-name:hover{
+    text-shadow: 0px 0px 5px var(--muted), 0 0 10px var(--white);
 }
 
 /* Home Page */
@@ -66,20 +119,61 @@ ul {
 }
 
 .hero-description {
- display: flex;
- flex-direction: column;
- font-family: 'SFPro', sans-serif;
- font-size: 1.5clamp(1rem, 1.5vw, 2rem);
+ 
+ font-family: var(--cfDemiBold);
+ font-weight: 700;
+ font-size: clamp(1rem, 1.5vw, 2rem);
  text-align: center;
  padding: 0;
  margin: auto;
  margin-top: -3vw;
  line-height: 1.5rem;
  color: var(--white);
+
+}
+.rotating-role {
+    white-space: nowrap;
+    background: linear-gradient(
+        to right, 
+        
+        var(--hotpink),
+        var(--pink1),
+        var(--pink2),
+        var(--purple2),
+        var(--purple1),
+        var(--purple3),
+        var(--blue2),
+        var(--blue1),
+        var(--blue3),
+        var(--hotpink)
+    );
+    background-clip: text;
+    color: transparent;
+    background-size: 200% auto;
+    animation: gradientAnimation 7s linear infinite;
+    text-shadow: 0 0 5px rgba(171, 169, 169, 0.292);
 }
 
 
+/* .arrow{
+    border: solid var(--white);
+    border-width: 0 3px 3px 0;
+    display: inline-block;
+    padding: 3px;
+}
+.down{
+    transform: rotate(45deg);
+  -webkit-transform: rotate(45deg);
+}
+
+.line{
+    border-left: 3px solid var(--white);
+    height: 150px;
+    width: 3px;
+    margin: 0 auto;
+} */
 /* About Me Page */
+
 .about-heading{
     display: flex;
     font-family: 'SFPro';
@@ -106,39 +200,27 @@ ul {
 
 /* Project Page */
 .projects-heading{
-color: var(--white);
-font-family: 'SFPro';
-}
-
-.projects-description{
-    color: var(--white);
+font-family: var(--sf);
 }
 
 /*Resume Page*/
 .resume-heading{
-    color: var(--white);
-
-}
-
-.resume-description{
-    color: var(--white);
+    font-family: var(--sf);
 }
 
 /*Experience Page*/
 .experience-heading{
-    color: var(--white);
+    font-family: var(--sf);
 }
 
-.experience-description{
-    color: var(--white);
+.non-tech-heading{
+    font-family: var(--sf);
 }
+
 
 /*Contact Page*/
 
 .contact-heading{
-    color: var(--white);
+    font-family: var(--sf);
 }
 
-.contact-description {
-    color: var(--white);
-}

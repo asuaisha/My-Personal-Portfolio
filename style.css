@@ -25,6 +25,10 @@
     }
 }
 
+
+
+
+
 :root{
     --black: #080808;
     --white: #ffffff;
@@ -68,7 +72,7 @@ nav a { /*all of the naigation hyperlinks (includes 'logo')*/
 nav ul { /*just the list (formatting for right side of nav bar*/
     display: flex;
     list-style: none;
-    font-family: var(--sf);
+    font-family: var(--cfNormal);
     
     margin: 0;
     gap: 1em;
@@ -106,7 +110,7 @@ nav ul { /*just the list (formatting for right side of nav bar*/
     flex-direction: column;
     font-family: 'Agrandir', serif;
     font-weight: bold;
-    font-size: 48vw;
+    font-size: 47vw;
     line-height: 0.8;
     translate: 1rem 0rem; 
     text-align: center;
@@ -122,7 +126,7 @@ nav ul { /*just the list (formatting for right side of nav bar*/
  
  font-family: var(--cfDemiBold);
  font-weight: 700;
- font-size: clamp(1rem, 1.5vw, 2rem);
+ font-size: 0.9rem;
  text-align: center;
  padding: 0;
  margin: auto;
@@ -132,6 +136,7 @@ nav ul { /*just the list (formatting for right side of nav bar*/
 
 }
 .rotating-role {
+    font-size: 0.9rem;
     white-space: nowrap;
     background: linear-gradient(
         to right, 
@@ -155,23 +160,60 @@ nav ul { /*just the list (formatting for right side of nav bar*/
 }
 
 
-/* .arrow{
-    border: solid var(--white);
-    border-width: 0 3px 3px 0;
-    display: inline-block;
-    padding: 3px;
-}
-.down{
-    transform: rotate(45deg);
-  -webkit-transform: rotate(45deg);
+.arrows{
+    /* margin: 0; */
+    padding: 0%;
+    position: absolute;
+    top: 75%;
+    left: 50%;
+    bottom: 0.5rem;
+    transform: translateX(-50%);
 }
 
-.line{
-    border-left: 3px solid var(--white);
-    height: 150px;
-    width: 3px;
-    margin: 0 auto;
-} */
+.arrows span {
+    display: block;
+    width: 50px;
+    height: 50px;
+    border-bottom: 0.5px solid var(--white);
+    border-right: 0.5px solid var(--white);
+    transform: scale(1.5, 0.9) rotate(45deg);
+    margin: -8px 0;
+    animation: arrowAnimation 2s infinite;
+
+}
+
+@keyframes arrowAnimation {
+    0%{
+        opacity: 0;
+        transform: scale(1.5, 0.9) rotate(45deg) translate(-20px, -20px);
+    }
+    50%{
+        opacity: 1;
+    }
+    100%{
+        opacity: 0;
+        transform: scale(1.5, 0.9) rotate(45deg) translate(20px, 20px);
+    }
+}
+
+.arrows span:nth-child(1){
+    animation-delay: -0.6s;
+    transform: scale(1.5, 0.9) rotate(45deg) translate(-20px, -20px);
+}
+
+.arrows span:nth-child(2){
+    animation-delay: -0.4s;
+}
+
+.arrows span:nth-child(3){
+    animation-delay: -0.2s;
+}
+
+.arrows span:nth-child(4){
+    animation-delay: -0.6s;
+}
+
+
 /* About Me Page */
 
 .about-heading{
